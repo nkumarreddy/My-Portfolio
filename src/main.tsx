@@ -6,4 +6,7 @@ import './styles/enhancements.css';
 import './styles/intro-sequence.css';
 import './styles/journey-about.css';
 import './styles/premium-theme.css';
+import './styles/mindset.css';
+import './styles/cinematic.css';
+import './styles/opening.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

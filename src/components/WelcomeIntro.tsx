@@ -11,7 +11,7 @@ const shapes=[
  ['00100100','00011000','11111111','13222231','12211221','11111111'],
  ['11000011','12100121','12211221','12322321','12222221','11111111'],
 ];
-function Pixel({index}:{index:number}){return <svg viewBox="0 0 8 6" aria-hidden="true" shapeRendering="crispEdges">{shapes[index].flatMap((row,y)=>Array.from(row).map((v,x)=>v==='0'?null:<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={v==='1'?'#eff5e7':v==='2'?'#398cff':'#101210'}/>))}</svg>;}
+export function Pixel({index}:{index:number}){return <svg viewBox="0 0 8 6" aria-hidden="true" shapeRendering="crispEdges">{shapes[index % shapes.length].flatMap((row,y)=>Array.from(row).map((v,x)=>v==='0'?null:<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={v==='1'?'#eff5e7':v==='2'?'#398cff':'#101210'}/>))}</svg>;}
 export default function WelcomeIntro(){
   const [finished,setFinished]=useState(false);
   useEffect(()=>{const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let seen=false;try{seen=sessionStorage.getItem('naveen-welcome')==='seen';}catch{/* Storage may be disabled. */}if(reduced||seen){setFinished(true);return;}const timer=setTimeout(()=>{setFinished(true);try{sessionStorage.setItem('naveen-welcome','seen');}catch{}},5200);return()=>clearTimeout(timer);},[]);
