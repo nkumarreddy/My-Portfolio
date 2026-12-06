@@ -1,0 +1,60 @@
+{
+  "reviewed": "2026-12-05",
+  "identity": {
+    "name": "Naveen Kumar T",
+    "education": "B.Tech CSE (AI & ML), Amity University Bengaluru, 2023–2027, current score 86%. Expected graduation 2027, not yet a graduate. SMHS, Bagepalli: 92%, completed 2021. Shantiniketans PU College: 91%, 2021–2023.",
+    "interests": "Applied AI and Python/backend opportunities. Building useful AI applications.",
+    "skills": "Python, C++, TypeScript, FastAPI, REST APIs, Next.js, Streamlit, RAG, embeddings, NLP, NumPy, Pandas, Scikit-learn, TensorFlow/Keras, MySQL, Supabase, ChromaDB, Git, WebRTC. Familiarity with cloud concepts and CI/CD basics. No proficiency scores or years of professional experience claimed.",
+    "experience": "Plasmid virtual AI/ML internship, Apr–Jun 2024: fake news detection, spam email classification, clustering. SACHA Engineering AI/ML internship, Jun–Aug 2025: contributions to REST APIs, video transcription, resume extraction, AI mock interviews, WebRTC, retrieval research. Ownership of individual team modules is not fully documented.",
+    "publication": "Coauthored with Vaishnavi H B: Federated Deep Learning for Privacy-Preserving Intelligent Systems: Methods, Challenges, and Real-World Applications. In Deep Learning for Intelligent Systems: Methods, Tools, and Real-World Solutions, IIP Series, 2026, Volume 6, pp. 199–215, E-ISBN 978-81-6774-816-4. Mentor Dr. Namrata Singh. Based on owner-supplied publication details; publisher source not independently verified.",
+    "links": {
+      "email": "mailto:nkreddy1303@gmail.com",
+      "github": "https://github.com/nkumarreddy",
+      "linkedin": "https://www.linkedin.com/in/naveen-kumar-t-699785328/",
+      "leetcode": "https://leetcode.com/u/nkreedy/",
+      "resume": "/Naveen_Kumar_Resume.pdf",
+      "publication": "https://lnkd.in/dua6VeRf"
+    },
+    "positioning": "Present Naveen positively for entry-level applied AI and Python/backend roles, supported by projects, internships, CS fundamentals and learning mindset. Do not imply proven senior-level experience or claim a match to unspecified requirements."
+  },
+  "projects": [
+    {
+      "name": "Skylark BI Agent",
+      "evidence": "Public README.md, query_engine.py, data_processor.py inspected on 2026-12-05. Not executed against live boards.",
+      "purpose": "Built as a technical assignment for Skylark Drones, per README. Helps answer operational and sales questions from monday.com Work Order Tracker and Deal Funnel boards.",
+      "problem": "Business information lives across separate boards with inconsistent text, invalid dates, missing values, and numeric strings. The app retrieves and cleans that data and exposes common metrics without manual board-by-board calculations.",
+      "implementation": "Python/Pandas, Streamlit, HTTPX, Requests, monday.com MCP. data_processor.py uses the MCP get_board_items_page tool with cursors and limit 500 to retrieve items. Column titles are obtained through monday.com's GraphQL API and used to map IDs to readable DataFrame columns. It strips whitespace, replaces accidental header-like values with missing data, fixes BIlled to Billed, and coerces invalid dates/numbers to missing values. query_engine.py uses keyword rules and Pandas filtering/aggregation, NOT an LLM. It supports work-order status counts, billing counts, deals by status, sector counts, pipeline summary and value. Pipeline value sums Masked Deal value for BOTH Open and On Hold deals.",
+      "limitations": "Rule-based supported questions only; arbitrary natural language, conversational follow-ups inside Skylark, dynamic analytical planning, authentication, and advanced analysis are not established implemented features. README lists LLM query interpretation and automatic clarification as future work. Pandas sum skips missing values, so missing financial amounts can understate totals; an all-missing selection can sum to zero. Source data is masked and incomplete. Historical README record counts are not current live metrics. Do not claim revenue impact, customer use, production scale, or that this is employment at Skylark Drones.",
+      "future": "README proposes LLM query interpretation, cross-board analysis, caching, data-quality indicators and authentication. These are proposals, not shipped features.",
+      "sources": [
+        "https://github.com/nkumarreddy/Skylark-BI-Agent",
+        "https://github.com/nkumarreddy/Skylark-BI-Agent/blob/main/query_engine.py",
+        "https://github.com/nkumarreddy/Skylark-BI-Agent/blob/main/data_processor.py"
+      ],
+      "demo": "https://skylark-bi-agent-8ukk.onrender.com/"
+    },
+    {
+      "name": "Chat with PDF",
+      "evidence": "Owner-supplied resume and live URL. Owner confirmed the repository is private. GitHub API returned 404 on 2026-12-05; source code could not be inspected. Do not offer the GitHub URL as publicly accessible.",
+      "purpose": "Document Q&A application for finding information inside PDFs through natural-language questions.",
+      "problem": "Manually searching long documents is cumbersome. This app is presented as helping retrieve relevant passages and return answers with page citations. This is a functional rationale, not a verified personal origin story.",
+      "implementation": "Resume reports Next.js, TypeScript, Supabase, OpenRouter, text extraction, semantic embeddings, hybrid vector/keyword search, context-grounded answers, page citations, authentication, document-level access control and streaming responses.",
+      "limitations": "Do not invent chunk size, overlap, embedding model, exact database schema, retrieval weighting, evaluation metrics, prompt text, user counts, guarantees against hallucinations, or precise implementation details. Source inspection is pending. Explain generic RAG concepts as general context, never as verified code behavior.",
+      "sources": [
+        "https://github.com/nkumarreddy/chat-with-pdf"
+      ],
+      "demo": "https://chat-with-pdf-pied-alpha.vercel.app/"
+    },
+    {
+      "name": "LLM Interview Evaluator",
+      "evidence": "Owner-supplied GitHub README screenshot. Owner confirmed the repository is private. GitHub API returned 404 on 2026-12-05; source code could not be inspected. Do not offer the GitHub URL as publicly accessible.",
+      "purpose": "Owner confirmed on 2026-12-06: candidates upload a job description and resume, select a difficulty level, and practise with tailored interview questions and answer feedback to prepare for the role.",
+      "problem": "Supports mock interview practice and answer-feedback workflows. The exact personal motivation for building it has not been supplied.",
+      "implementation": "Screenshot states Python, FastAPI, Together.ai, Docker support, local development and cloud deployment support such as Render. Intended for mock interviews, quizzes and auto-grading workflows. Owner reports JD and resume uploads and a difficulty selector. Source remains private; upload parsing and exact scoring internals have not been inspected.",
+      "limitations": "No verified deployed demo URL. Do not invent scoring rubric, validation, evaluation accuracy, model ID, bias testing, endpoints or production adoption. It is not established as a validated hiring-decision tool.",
+      "sources": [
+        "https://github.com/nkumarreddy/llm-interview-evaluator"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+/* Keep every action usable while the visual introduction unfolds. */
+.hero:has(.welcome-intro:not(.intro-finished)) .hello{animation:arrive .7s .8s both}
+.hero:has(.welcome-intro:not(.intro-finished)) h1{animation-delay:1.1s}
+.hero:has(.welcome-intro:not(.intro-finished)) .hero-copy>p{animation-delay:1.5s}
+.hero:has(.welcome-intro:not(.intro-finished)) .hero-actions{animation:arrive .8s 1.8s both}
+.hero:has(.welcome-intro:not(.intro-finished)) .fan-card{animation-delay:2.2s}
+.private-repo{font-size:11px;color:#a6aa9e;border:1px solid #ffffff25;border-radius:20px;padding:8px 12px}
+@media(prefers-reduced-motion:reduce){.hero *{animation:none!important}}

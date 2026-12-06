@@ -1,0 +1,8 @@
+import { useRef } from 'react';
+import { profile } from '../data/profile';
+
+export default function AboutMe(){
+  const dialog=useRef<HTMLDialogElement>(null);const trigger=useRef<HTMLButtonElement>(null);
+  function close(){dialog.current?.close();trigger.current?.focus({preventScroll:true});}
+  return <><button ref={trigger} className="wordmark about-trigger" aria-label="About Naveen" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>nk<span>✳</span></button><dialog ref={dialog} className="about-dialog" aria-labelledby="about-title" onClick={e=>{if(e.target===e.currentTarget)close();}}><div className="about-sheet"><button className="about-close" onClick={close} aria-label="Close introduction" autoFocus>×</button><span className="eyebrow">BEHIND THE INITIALS</span><div className="about-smile" aria-hidden="true">☺</div><h2 id="about-title">Hi, I’m Naveen.<br/><span className="serif">Curiosity keeps me moving.</span></h2><p>I like turning “what if?” into something you can actually use. For me, building is a way to learn: ask a better question, try an idea, and keep improving it.</p><p>I’m drawn to useful AI, thoughtful code, and conversations that lead somewhere. I don’t have every answer yet—but I’m willing to do the work to find one.</p><blockquote>Every good beginning needs a chance.<br/><strong>Let’s start with a conversation. 🙂</strong></blockquote><div className="about-actions"><a className="button primary" href={`mailto:${profile.email}`}>Connect once. See what’s possible ↗</a><a className="text-link" href="#projects" onClick={close}>Meet me through my work ↓</a></div></div></dialog></>;
+}
